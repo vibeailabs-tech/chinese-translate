@@ -1,10 +1,10 @@
 # translate-zh-highlight
 
-An AI agent skill that translates prose into **Simplified Chinese** and exports a polished **Word (`.docx`) reading document** with every proper name highlighted in yellow.
+An AI agent skill that translates prose into **Simplified Chinese** and exports a polished **Word (`.docx`) reading document**. Yellow highlighting marks only Chinese personal names and place names.
 
 Works with agents that support the `SKILL.md` format, such as [Devin](https://devin.ai), Claude Code, and OpenAI Codex.
 
-> Tiếng Việt: Skill dịch văn bản sang tiếng Trung giản thể và xuất ra file Word đã định dạng sẵn. Tất cả tên riêng được tô vàng; địa danh và quốc gia dịch sang tiếng Trung, tên tiếng Anh đặc trưng giữ nguyên.
+> Tiếng Việt: Skill dịch văn bản sang tiếng Trung giản thể và xuất ra file Word đã định dạng sẵn. Chỉ tô vàng tên người và địa danh viết bằng chữ Hán; tên quốc gia chữ Hán và tên giữ nguyên tiếng Anh không tô. Địa danh và quốc gia vẫn dịch sang tiếng Trung, tên tiếng Anh đặc trưng giữ nguyên.
 
 ---
 
@@ -17,7 +17,7 @@ Works with agents that support the `SKILL.md` format, such as [Devin](https://de
   - Distinctive English names stay exactly as written: brands, English personal names, products, and English titles (`McDonald's`, `John Smith`).
   - Vietnamese personal names keep their diacritics (`Nguyễn Văn An`).
   - Each name is translated the same way every time. A glossary you provide overrides these defaults.
-- **Yellow highlighting** on every proper-name occurrence, including in the title, the subtitle, and the running header.
+- **Yellow highlighting** only on Simplified Chinese personal names and place names (cities, regions, streets, and landmarks), including in the title, the subtitle, and the running header. Country names are not highlighted. Names kept in their original spelling, including English and Vietnamese personal names, are not highlighted.
 - **Consistent Word layout** taken from a bundled template:
   - US Letter, portrait, 1-inch margins
   - **Hiragino Sans GB, 13 pt** throughout
@@ -30,11 +30,11 @@ Works with agents that support the `SKILL.md` format, such as [Devin](https://de
 
 Input:
 
-> John Smith met Nguyễn Văn An in New York.
+> John Smith met 张伟 in New York, then traveled to the United States.
 
 Output document body (highlighted segments shown in **bold** here):
 
-> **John Smith**在**纽约**与**Nguyễn Văn An**会面。
+> John Smith在**纽约**与**张伟**会面，随后前往美国。
 
 ---
 
@@ -123,12 +123,14 @@ Each segment is `{"text": "...", "highlight": true|false}`. `highlight` is optio
   "subtitle": [{"text": "会面地点与参与者"}],
   "paragraphs": [
     [
-      {"text": "John Smith", "highlight": true},
+      {"text": "John Smith"},
       {"text": "在"},
       {"text": "纽约", "highlight": true},
       {"text": "与"},
-      {"text": "Nguyễn Văn An", "highlight": true},
-      {"text": "会面。"}
+      {"text": "张伟", "highlight": true},
+      {"text": "会面，随后前往"},
+      {"text": "美国"},
+      {"text": "。"}
     ]
   ]
 }

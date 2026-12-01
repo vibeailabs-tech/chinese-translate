@@ -1,6 +1,6 @@
 ---
 name: translate-zh-highlight
-description: Translate prose into Simplified Chinese and export a Word document in the bundled document layout with proper names highlighted yellow, places and countries in Chinese, distinctive English names preserved, Hiragino Sans GB 13 pt, and one-inch margins. Use for translation documents with these formatting requirements, not vocabulary lessons or stories.
+description: Translate prose into Simplified Chinese and export a Word document in the bundled document layout. Highlight only Chinese personal names and place names in yellow; do not highlight country names or names kept in their original spelling. Places and countries are in Chinese, distinctive English names stay as written, Hiragino Sans GB 13 pt, one-inch margins. Use for translation documents with these formatting requirements, not vocabulary lessons or stories.
 ---
 
 # Translate to Simplified Chinese
@@ -15,7 +15,7 @@ Every output must use the bundled [document template](assets/document-template/w
 - Preserve distinctive English proper names exactly, including capitalization, spelling, and internal punctuation: brands, English personal names, products, and titles whose public identity is the English string (`McDonald's`, `John Smith`).
 - For other non-English personal names, use a confidently known conventional Chinese form; preserve Vietnamese personal names with diacritics (`Nguyễn Văn An`). User glossaries override these defaults.
 - Build a small internal name mapping before translating and use it consistently. If a material ambiguity cannot be resolved from context, ask a focused question; otherwise preserve the uncertain name and briefly mention uncertainty outside the document.
-- Highlight every proper-name occurrence in the final translation with yellow background, including preserved names. Highlight the name span only, excluding surrounding whitespace, punctuation, titles, or generic nouns unless they belong to the name. Do not highlight pronouns or generic references merely because they refer to a named entity.
+- Highlight with yellow only a Simplified Chinese personal name or place name (city, region, street, or landmark). Do not highlight country names, even in Chinese (`美国`, `中国`). Do not highlight a name kept in its original spelling, including English (`John Smith`, `McDonald's`) and Vietnamese personal names (`Nguyễn Văn An`). Do not highlight organizations, brands, products, events, pronouns, or generic words. Highlight the name span only, excluding surrounding whitespace, punctuation, and titles.
 
 ## Required layout
 
@@ -37,7 +37,7 @@ Save the completed deliverable in the current working directory (the active proj
 
 ## Export
 
-Create UTF-8 JSON in a temporary working directory. The required `title` and `subtitle` fields and each body paragraph are ordered arrays of text segments. Explicitly mark name segments; omitted `highlight` means false. Empty arrays preserve blank paragraphs. Do not add spaces merely to separate segments.
+Create UTF-8 JSON in a temporary working directory. The required `title` and `subtitle` fields and each body paragraph are ordered arrays of text segments. Mark only the spans selected by the highlight rule; omitted `highlight` means false. Empty arrays preserve blank paragraphs. Do not add spaces merely to separate segments.
 
 ```json
 {
@@ -45,12 +45,14 @@ Create UTF-8 JSON in a temporary working directory. The required `title` and `su
   "subtitle": [{"text": "会面地点与参与者"}],
   "paragraphs": [
     [
-      {"text": "John Smith", "highlight": true},
+      {"text": "John Smith"},
       {"text": "在"},
       {"text": "纽约", "highlight": true},
       {"text": "与"},
-      {"text": "Nguyễn Văn An", "highlight": true},
-      {"text": "会面。"}
+      {"text": "张伟", "highlight": true},
+      {"text": "会面，随后前往"},
+      {"text": "美国"},
+      {"text": "。"}
     ]
   ]
 }
@@ -69,6 +71,6 @@ The exporter handles paragraphs, not complex source layouts. If a source has tab
 ## Verify and deliver
 
 1. Compare the full translation against the source for omissions, numbers, and meaning. Check the internal name mapping against every occurrence, including names in headings.
-2. Reopen the DOCX and check the text, yellow highlights, 13 pt font settings (including East Asian font), and all four margins. Also verify the four-part opening, Letter page size, justified body, 26 pt first-line indent, 8 pt paragraph spacing, running header, and PAGE field. Confirm no sample body text or unsupported HSK claims remain. The exporter does not identify names or assess translation quality.
+2. Reopen the DOCX and check the text, yellow highlights against the highlight rule, 13 pt font settings (including East Asian font), and all four margins. Also verify the four-part opening, Letter page size, justified body, 26 pt first-line indent, 8 pt paragraph spacing, running header, and PAGE field. Confirm no sample body text or unsupported HSK claims remain. The exporter does not identify names or assess translation quality.
 3. When a document renderer is available, render and inspect every page for missing glyphs, wrapping, and clipping. If unavailable, report the visual verification limitation briefly. Setting a font in DOCX does not install or embed it; never silently substitute another font or claim exact appearance without verification.
 4. Return a link to the final `.docx`. Keep intermediate JSON and QA artifacts out of the delivery unless requested.
