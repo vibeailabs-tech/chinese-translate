@@ -31,7 +31,7 @@ Use `assets/document-template/` as the layout authority for **every output**. Th
 
 ## Output location
 
-Save the completed deliverable in the current working directory (the active project's root folder, where the user is working), **not** in this skill folder. Deliver exactly one final `.docx` there; do not leave a duplicate copy in the skill folder's `output/` or anywhere else. Keep temporary JSON, provisional DOCX files, rendering previews, and QA files in a temporary directory.
+Save the completed deliverable in the current working directory (the active project's root folder, where the user is working), **not** in this skill folder. Deliver exactly one final `.docx` there; do not leave a duplicate copy in the skill folder's `output/` or anywhere else. Keep temporary JSON, provisional DOCX files, and QA files in a temporary directory.
 
 **Preserve previous deliverables:** never delete, overwrite, or rename an existing deliverable when creating a new translation. Each run adds one verified `.docx`; the directory may contain multiple deliverables. Name the new file from the translated document title, preserving meaningful words and using the title's original script. Replace filesystem-reserved characters with hyphens, trim surrounding spaces and dots, and append `.docx`; do not use a generic name such as `translation-zh.docx`. If that filename already exists, append the smallest available numbered suffix before `.docx` (for example, `标题 (2).docx`). After verification, transfer the staging file with a method that refuses to replace an existing destination, confirm the new file exists, and link to that exact file. Never clean old `.docx` files as part of this workflow.
 
@@ -71,6 +71,5 @@ The exporter handles paragraphs, not complex source layouts. If a source has tab
 ## Verify and deliver
 
 1. Compare the full translation against the source for omissions, numbers, and meaning. Check the internal name mapping against every occurrence, including names in headings.
-2. Reopen the DOCX and check the text, yellow highlights against the highlight rule, 13 pt font settings (including East Asian font), and all four margins. Also verify the four-part opening, Letter page size, justified body, 26 pt first-line indent, 8 pt paragraph spacing, running header, and PAGE field. Confirm no sample body text or unsupported HSK claims remain. The exporter does not identify names or assess translation quality.
-3. When a document renderer is available, render and inspect every page for missing glyphs, wrapping, and clipping. If unavailable, report the visual verification limitation briefly. Setting a font in DOCX does not install or embed it; never silently substitute another font or claim exact appearance without verification.
-4. Return a link to the final `.docx`. Keep intermediate JSON and QA artifacts out of the delivery unless requested.
+2. Reopen the DOCX and check the text, yellow highlights against the highlight rule, 13 pt font settings (including East Asian font), and all four margins. Also verify the four-part opening, Letter page size, justified body, 26 pt first-line indent, 8 pt paragraph spacing, running header, and PAGE field. Confirm no sample body text or unsupported HSK claims remain. The exporter does not identify names or assess translation quality. Do not render pages or inspect visual appearance.
+3. Return a link to the final `.docx`. Keep intermediate JSON and QA artifacts out of the delivery unless requested.
