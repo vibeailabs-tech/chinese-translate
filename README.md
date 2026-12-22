@@ -4,13 +4,14 @@ An AI agent skill that translates prose into **Simplified Chinese** and exports 
 
 Works with agents that support the `SKILL.md` format, such as [Devin](https://devin.ai), Claude Code, and OpenAI Codex.
 
-> Tiếng Việt: Skill dịch văn bản sang tiếng Trung giản thể và xuất ra file Word đã định dạng sẵn. Chỉ tô vàng tên người và địa danh viết bằng chữ Hán; tên quốc gia chữ Hán và tên giữ nguyên tiếng Anh không tô. Địa danh và quốc gia vẫn dịch sang tiếng Trung, tên tiếng Anh đặc trưng giữ nguyên.
+> Tiếng Việt: Skill dịch văn bản sang tiếng Trung giản thể và xuất ra file Word đã định dạng sẵn. Nội dung quảng cáo và lời kêu gọi đăng ký, ủng hộ được lược bỏ khi dịch. Chỉ tô vàng tên người và địa danh viết bằng chữ Hán; tên quốc gia chữ Hán và tên giữ nguyên tiếng Anh không tô. Địa danh và quốc gia vẫn dịch sang tiếng Trung, tên tiếng Anh đặc trưng giữ nguyên.
 
 ---
 
 ## Features
 
-- **Faithful translation**: keeps meaning, tone, paragraph order, numbers, dates, and units. No summarizing and no added facts.
+- **Faithful translation**: keeps meaning, tone, paragraph order, numbers, dates, and units. No summarizing and no added facts, except for promotional passages intentionally removed as described below.
+- **Promotional content removal**: omits advertising and self-promotional calls to action (subscription, follow, like, or share requests; newsletter or paid-membership pitches; donation or “buy me a coffee” appeals; coaching or consulting bookings; sponsor reads; affiliate links; discount codes) instead of translating them. Surrounding non-promotional text such as ordinary sign-offs is kept, and substantive mentions of products, brands, or organizations are not removed.
 - **Proper-name handling**
   - Proper names are identified from context (people, places, organizations, brands, events), not just from capital letters.
   - Places, countries, regions, streets, and landmarks use a conventional Chinese form (`New York` → `纽约`, `US` → `美国`, `Hà Nội` → `河内`).
@@ -95,7 +96,7 @@ Translate this article into Simplified Chinese with names highlighted:
 
 The agent will:
 
-1. Translate the text and build an internal proper-name mapping.
+1. Translate the text (omitting promotional passages) and build an internal proper-name mapping.
 2. Write a short Chinese title and subtitle for the document.
 3. Export the `.docx` using the bundled template.
 4. Check the document for omissions, highlights, fonts, margins, and layout.

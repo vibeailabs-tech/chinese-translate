@@ -1,6 +1,6 @@
 ---
 name: translate-zh-highlight
-description: Translate prose into Simplified Chinese and export a Word document in the bundled document layout. Highlight only Chinese personal names and place names in yellow; do not highlight country names or names kept in their original spelling. Places and countries are in Chinese, distinctive English names stay as written, Hiragino Sans GB 13 pt, one-inch margins. Use for translation documents with these formatting requirements, not vocabulary lessons or stories.
+description: Translate prose into Simplified Chinese and export a Word document in the bundled document layout. Omit advertising and promotional calls to action from the translation. Highlight only Chinese personal names and place names in yellow; do not highlight country names or names kept in their original spelling. Places and countries are in Chinese, distinctive English names stay as written, Hiragino Sans GB 13 pt, one-inch margins. Use for translation documents with these formatting requirements, not vocabulary lessons or stories.
 ---
 
 # Translate to Simplified Chinese
@@ -10,6 +10,7 @@ Every output must use the bundled [document template](assets/document-template/w
 ## Translation and names
 
 - Translate faithfully into natural Simplified Chinese. Preserve meaning, tone, paragraph order, numbers, dates, and units; do not summarize or add facts.
+- Remove advertising and self-promotional passages instead of translating them: calls to subscribe, follow, like, or share; newsletter or paid-membership pitches; donation or “buy me a coffee” appeals; coaching or consulting bookings; sponsor reads; affiliate links; and discount codes. Keep surrounding non-promotional text such as ordinary sign-offs, and do not remove substantive mentions of products, brands, or organizations.
 - Identify proper names in context: people, places, organizations, brands, and named institutions or events. Capitalization alone does not establish a proper name (Apple the company versus an apple).
 - Translate places, countries, regions, streets, and landmarks into a conventional Simplified Chinese form when one is confidently known (`New York` → `纽约`, `US` / `United States` / `America` → `美国`, `China` → `中国`, `Hà Nội` → `河内`). Otherwise preserve the original rather than inventing a transliteration.
 - Preserve distinctive English proper names exactly, including capitalization, spelling, and internal punctuation: brands, English personal names, products, and titles whose public identity is the English string (`McDonald's`, `John Smith`).
@@ -70,6 +71,6 @@ The exporter handles paragraphs, not complex source layouts. If a source has tab
 
 ## Verify and deliver
 
-1. Compare the full translation against the source for omissions, numbers, and meaning. Check the internal name mapping against every occurrence, including names in headings.
+1. Compare the full translation against the source for omissions, numbers, and meaning, treating intentionally removed promotional passages as expected omissions. Check the internal name mapping against every occurrence, including names in headings.
 2. Reopen the DOCX and check the text, yellow highlights against the highlight rule, 13 pt font settings (including East Asian font), and all four margins. Also verify the four-part opening, Letter page size, justified body, 26 pt first-line indent, 8 pt paragraph spacing, running header, and PAGE field. Confirm no sample body text or unsupported HSK claims remain. The exporter does not identify names or assess translation quality. Do not render pages or inspect visual appearance.
 3. Return a link to the final `.docx`. Keep intermediate JSON and QA artifacts out of the delivery unless requested.
